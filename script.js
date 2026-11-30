@@ -1,4 +1,24 @@
 (() => {
+  // Scroll-linked background logo: zoom in as the page scrolls down,
+  // and zoom back out naturally as the visitor scrolls up.
+  const watermark = document.querySelector(".brand-watermark");
+  if (watermark && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let scrollFrame = 0;
+    const updateWatermarkZoom = () => {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      const scale = 1 + progress * 0.48;
+      watermark.style.transform = `translate3d(0, 0, 0) scale(${scale.toFixed(3)})`;
+      scrollFrame = 0;
+    };
+    const requestWatermarkUpdate = () => {
+      if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateWatermarkZoom);
+    };
+    window.addEventListener("scroll", requestWatermarkUpdate, { passive: true });
+    window.addEventListener("resize", requestWatermarkUpdate);
+    updateWatermarkZoom();
+  }
+
   document.querySelectorAll("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
 
   const toggle = document.querySelector(".menu-toggle");
