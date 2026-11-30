@@ -1,16 +1,31 @@
-NS CINEMATIC SMOOTH SCROLL UPDATE
+NS Animated Skill Bar
+=====================
 
-Files:
-- smooth-scroll.css: add its contents to the bottom of your existing styles.css,
-  OR rename it styles.css only if you intend to replace your existing stylesheet
-  (normally, do NOT replace your existing stylesheet).
-- smooth-scroll.js: add its contents to the bottom of your existing script.js,
-  OR include it as a separate script after your existing script.js.
+Files
+-----
+- skill-bar.html: HTML snippet to place where the bar should appear.
+- skill-bar.css: CSS animation styles.
 
-If using separate files, add these lines to each HTML page:
-<link rel="stylesheet" href="smooth-scroll.css">
-<script src="smooth-scroll.js" defer></script>
+Install
+-------
+1. Open your GitHub repository.
+2. Open the HTML page where you want the bar (for example, info.html).
+3. Paste the contents of skill-bar.html inside the page's <body>, where the bar should appear.
+4. Open styles.css and paste the contents of skill-bar.css at the bottom.
+5. Commit the changes to GitHub.
 
-Place the stylesheet link in <head>, and the script tag before </body> or with defer.
-Do not delete your existing website CSS or JavaScript.
-Commit the changed/new files to GitHub to trigger GitHub Pages deployment.
+Customize
+---------
+Change the label and percentage in skill-bar.html.
+For example:
+  <span>Video Editing</span>
+  <span>90%</span>
+  <div class="skill-fill" style="--progress: 90%;"></div>
+
+Use the same percentage in the text and --progress value.
+Duplicate the entire <div class="skill">...</div> block to add more bars.
+
+Note
+----
+This is a drop-in code snippet, not a replacement for your full website files.
+It does not overwrite your existing pages, branding, photos, or JavaScript.
