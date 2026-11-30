@@ -8,7 +8,7 @@
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
       const scale = 1 + progress * 0.48;
-      watermark.style.transform = `translate3d(0, 0, 0) scale(${scale.toFixed(3)})`;
+      watermark.style.setProperty("--watermark-scale", scale.toFixed(3));
       scrollFrame = 0;
     };
     const requestWatermarkUpdate = () => {
