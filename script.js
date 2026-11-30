@@ -103,4 +103,29 @@
     else requestAnimationFrame(draw);
   }
   installAnimatedFavicon();
+
+
+  // Desktop pointer parallax for the Home portrait. Movement is deliberately subtle.
+  const portraitFrame = document.querySelector(".portrait-frame");
+  const portraitImage = portraitFrame?.querySelector("img");
+  const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  if (portraitFrame && portraitImage && !reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    let pointerX = 0, pointerY = 0, frameId = 0;
+    const updatePortrait = () => {
+      portraitFrame.style.transform = `perspective(900px) rotateY(${pointerX * 3.2}deg) rotateX(${-pointerY * 3.2}deg) translate3d(${pointerX * 5}px, ${pointerY * 5}px, 0)`;
+      portraitImage.style.transform = `scale(1.07) translate3d(${pointerX * -8}px, ${pointerY * -8}px, 0)`;
+      frameId = 0;
+    };
+    portraitFrame.addEventListener("pointermove", event => {
+      const rect = portraitFrame.getBoundingClientRect();
+      pointerX = ((event.clientX - rect.left) / rect.width - .5) * 2;
+      pointerY = ((event.clientY - rect.top) / rect.height - .5) * 2;
+      if (!frameId) frameId = requestAnimationFrame(updatePortrait);
+    });
+    portraitFrame.addEventListener("pointerleave", () => {
+      pointerX = 0; pointerY = 0;
+      if (!frameId) frameId = requestAnimationFrame(updatePortrait);
+    });
+  }
+
 })();
