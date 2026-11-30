@@ -1,5 +1,6 @@
 (() => {
   document.querySelectorAll("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
+
   const toggle = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".main-nav");
   toggle?.addEventListener("click", () => {
@@ -9,22 +10,97 @@
     document.body.classList.toggle("menu-open", !open);
   });
   nav?.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
-    nav.classList.remove("open"); toggle?.setAttribute("aria-expanded", "false"); document.body.classList.remove("menu-open");
+    nav.classList.remove("open");
+    toggle?.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("menu-open");
   }));
+
   const reveal = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); }
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
     }), { threshold: 0.12 });
     reveal.forEach(el => observer.observe(el));
   } else reveal.forEach(el => el.classList.add("visible"));
+
   if (window.SITE_CONFIG) {
     const email = window.SITE_CONFIG.email;
     const link = document.getElementById("email-link");
-    if (link && email) { link.href = `mailto:${email}`; link.textContent = "Email me ↗"; }
+    if (link && email) {
+      link.href = `mailto:${email}`;
+      link.textContent = "Email me ↗";
+    }
     document.querySelectorAll("[data-social]").forEach(el => {
       const value = window.SITE_CONFIG[el.dataset.social];
       if (value) { el.href = value; el.hidden = false; }
     });
   }
+
+  // Animated, page-specific browser-tab favicon. No extra assets required.
+  function installAnimatedFavicon() {
+    const path = location.pathname.toLowerCase();
+    let page = "home";
+    if (path.endsWith("/projects.html") || path.endsWith("/project.html")) page = "work";
+    else if (path.endsWith("/info.html")) page = "about";
+    else if (path.endsWith("/contact.html")) page = "contact";
+
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 64;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let link = document.querySelector('link[rel~="icon"]');
+    if (!link) {
+      link = document.createElement("link");
+      link.rel = "icon";
+      document.head.appendChild(link);
+    }
+    link.type = "image/png";
+
+    const draw = (time) => {
+      const pulse = 0.5 + 0.5 * Math.sin(time / 1000 * 2.4);
+      ctx.clearRect(0, 0, 64, 64);
+      ctx.fillStyle = "#050914";
+      ctx.beginPath(); ctx.roundRect(3, 3, 58, 58, 13); ctx.fill();
+      ctx.strokeStyle = "rgba(141,242,56,.48)"; ctx.lineWidth = 1.5; ctx.stroke();
+
+      ctx.save();
+      ctx.translate(32, 31);
+      ctx.strokeStyle = "#f4f6f8"; ctx.fillStyle = "#f4f6f8";
+      ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.lineJoin = "round";
+
+      if (page === "home") {
+        ctx.beginPath();
+        ctx.moveTo(-19,-2); ctx.lineTo(0,-19); ctx.lineTo(19,-2);
+        ctx.moveTo(-14,-5); ctx.lineTo(-14,17); ctx.lineTo(14,17); ctx.lineTo(14,-5);
+        ctx.stroke();
+        ctx.strokeStyle = "#8df238"; ctx.lineWidth = 3; ctx.strokeRect(-3,5,7,12);
+      } else if (page === "work") {
+        ctx.beginPath(); ctx.roundRect(-20,-5,40,24,3); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-20,-8); ctx.lineTo(18,-19); ctx.lineTo(21,-10); ctx.lineTo(-17,1); ctx.closePath(); ctx.stroke();
+        ctx.fillStyle = "#8df238"; ctx.beginPath(); ctx.moveTo(-6,5); ctx.lineTo(8,11); ctx.lineTo(-6,17); ctx.closePath(); ctx.fill();
+      } else if (page === "about") {
+        ctx.beginPath(); ctx.arc(0,-10,9,0,Math.PI*2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-19,19); ctx.bezierCurveTo(-18,2,18,2,19,19); ctx.stroke();
+        ctx.strokeStyle = "#8df238"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0,-10,3,0,Math.PI*2); ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.roundRect(-21,-14,42,29,4); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-19,-11); ctx.lineTo(0,4); ctx.lineTo(19,-11); ctx.stroke();
+        ctx.strokeStyle = "#8df238"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(17,15,4+pulse*2,0,Math.PI*2); ctx.stroke();
+      }
+      ctx.restore();
+
+      ctx.beginPath(); ctx.arc(49,48,3+pulse*1.4,0,Math.PI*2);
+      ctx.fillStyle = "#8df238"; ctx.shadowColor = "#8df238"; ctx.shadowBlur = 5+pulse*8; ctx.fill(); ctx.shadowBlur = 0;
+      link.href = canvas.toDataURL("image/png");
+      requestAnimationFrame(draw);
+    };
+
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) draw(0);
+    else requestAnimationFrame(draw);
+  }
+  installAnimatedFavicon();
 })();
