@@ -29,16 +29,28 @@
     if (event.key === "Escape") closeMenu();
   });
 
+  // Reveal elements whenever they enter the viewport, in either scroll direction.
+  // Do not unobserve after the first reveal: this lets the animation replay on scroll-up.
   const reveal = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
-    }), { threshold: 0.12 });
-    reveal.forEach(el => observer.observe(el));
-  } else reveal.forEach(el => el.classList.add("visible"));
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        } else {
+          entry.target.classList.remove("visible");
+        }
+      });
+    }, {
+      threshold: 0.06,
+      rootMargin: "0px 0px -6% 0px"
+    });
+
+    reveal.forEach(el => revealObserver.observe(el));
+  } else {
+    // Fallback for older browsers: keep content visible rather than hidden.
+    reveal.forEach(el => el.classList.add("visible"));
+  }
 
   if (window.SITE_CONFIG) {
     const email = window.SITE_CONFIG.email;
