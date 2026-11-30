@@ -1,0 +1,9 @@
+CONTACT PAGE UPDATE
+
+This update preserves the existing portfolio pages, images, logo, visual identity, and existing JavaScript features.
+
+IMPORTANT: The contact form currently prepares a message in the visitor's default email application using a mailto link. It does NOT send messages directly, store submissions, or require a server.
+
+Before publishing, open site-config.js and set your real email address. Optional social URLs can also be added there. The contact form will show a setup message until an email address is configured.
+
+To deploy: upload/replace contact.html, styles.css, script.js, and site-config.js in the repository root, then commit the changes. Keep the assets folder and all other files.

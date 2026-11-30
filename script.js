@@ -35,7 +35,52 @@
     }
     document.querySelectorAll("[data-social]").forEach(el => {
       const value = window.SITE_CONFIG[el.dataset.social];
-      if (value) { el.href = value; el.hidden = false; }
+      if (value) {
+        el.href = value;
+        el.hidden = false;
+        el.target = "_blank";
+        el.rel = "noopener noreferrer";
+        const socialBlock = document.getElementById("contact-social-block");
+        if (socialBlock) socialBlock.hidden = false;
+      }
+    });
+
+    const contactEmailLink = document.getElementById("contact-email-link");
+    const setupNote = document.getElementById("contact-setup-note");
+    if (contactEmailLink && email) {
+      contactEmailLink.href = `mailto:${email}`;
+      contactEmailLink.textContent = email;
+      if (setupNote) setupNote.hidden = true;
+    }
+  }
+
+  // Contact form: prepares a pre-filled email; it does not send or store data.
+  const contactForm = document.getElementById("contact-form");
+  if (contactForm) {
+    contactForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const status = document.getElementById("contact-status");
+      const recipient = window.SITE_CONFIG?.email?.trim();
+      if (!recipient) {
+        status.textContent = "The site owner has not configured a contact email yet. Please try again later.";
+        status.classList.add("is-error");
+        return;
+      }
+      if (!contactForm.reportValidity()) return;
+      const data = new FormData(contactForm);
+      const subject = `Portfolio enquiry — ${data.get("project")}`;
+      const body = [
+        `Name: ${data.get("name")}`,
+        `Reply email: ${data.get("email")}`,
+        `Project type: ${data.get("project")}`,
+        "",
+        "Project details:",
+        data.get("message")
+      ].join("\n");
+      const mailto = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      status.textContent = "Opening your email app with the enquiry prepared. Please review it and press Send there.";
+      status.classList.remove("is-error");
+      window.location.href = mailto;
     });
   }
 

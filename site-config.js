@@ -1,9 +1,7 @@
-// EDIT THESE DETAILS BEFORE PUBLISHING.
+// Add your real contact details here. Do not leave example addresses in production.
 window.SITE_CONFIG = {
-  // Replace with your real contact email, e.g. "nahid@example.com"
-  email: "",
-  // Optional social links. Leave blank to hide them.
-  instagram: "",
-  youtube: "",
-  facebook: ""
+  email: "", // e.g. yourname@gmail.com
+  instagram: "", // e.g. https://instagram.com/yourusername
+  youtube: "", // e.g. https://youtube.com/@yourusername
+  facebook: "" // e.g. https://facebook.com/yourusername
 };
