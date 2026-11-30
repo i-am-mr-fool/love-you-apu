@@ -1,21 +1,17 @@
 /*
-  ADD YOUR REAL PROJECTS HERE.
-  Keep the array empty until you have work to show.
-  Copy the example object below, remove the surrounding /* and * /,
-  then replace every example value with your own project details.
-
-  Example:
-  {
-    id: "travel-reel",
-    title: "Travel Reel",
-    category: "editing", // editing | motion | other
-    year: "2026",
-    description: "A short-form travel edit focused on rhythm and atmosphere.",
-    software: ["Premiere Pro", "After Effects"],
-    thumbnail: "assets/projects/travel-reel.webp",
-    video: "assets/projects/travel-reel.mp4", // optional local video
-    youtube: "", // OR YouTube URL, e.g. https://www.youtube.com/watch?v=VIDEO_ID
-    role: "Editing, color and sound design"
-  }
+  Add or edit portfolio projects in this array.
+  YouTube projects can use the youtube field; the project detail page embeds them.
 */
-window.PROJECTS = [];
+window.PROJECTS = [
+  {
+    id: "ride-it-music-mix",
+    title: "Ride It — Music Mix",
+    category: "editing",
+    year: "",
+    description: "Music mix video featuring Jay Sean's “Ride It”.",
+    software: [],
+    thumbnail: "https://img.youtube.com/vi/b3xz0rUuJnA/hqdefault.jpg",
+    youtube: "https://youtu.be/b3xz0rUuJnA",
+    role: "Video editing"
+  }
+];
