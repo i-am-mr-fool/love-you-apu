@@ -6,14 +6,28 @@
   toggle?.addEventListener("click", () => {
     const open = toggle.getAttribute("aria-expanded") === "true";
     toggle.setAttribute("aria-expanded", String(!open));
+    toggle.setAttribute("aria-label", open ? "Open navigation" : "Close navigation");
     nav.classList.toggle("open", !open);
     document.body.classList.toggle("menu-open", !open);
   });
-  nav?.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
-    nav.classList.remove("open");
+  const closeMenu = () => {
+    nav?.classList.remove("open");
     toggle?.setAttribute("aria-expanded", "false");
+    toggle?.setAttribute("aria-label", "Open navigation");
     document.body.classList.remove("menu-open");
-  }));
+  };
+
+  nav?.querySelectorAll("a").forEach(a => a.addEventListener("click", closeMenu));
+
+  document.addEventListener("click", event => {
+    if (!document.body.classList.contains("menu-open")) return;
+    if (nav?.contains(event.target) || toggle?.contains(event.target)) return;
+    closeMenu();
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeMenu();
+  });
 
   const reveal = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {

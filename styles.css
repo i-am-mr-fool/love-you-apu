@@ -51,3 +51,71 @@
 .contact-setup-note code{color:var(--green);background:#111d2c;padding:3px 6px}
 @media(max-width:800px){.contact-page{padding-top:65px;padding-bottom:75px}.contact-layout{grid-template-columns:1fr;gap:16px;margin-top:38px}.contact-aside{grid-template-columns:1fr}.contact-form-card{padding:24px}.contact-aside-block{padding:24px}.contact-submit{width:100%}}
 @media(prefers-reduced-motion:reduce){.form-row input,.form-row select,.form-row textarea{transition:none}}
+
+
+/* NS mobile navigation: clear, layered dropdown */
+@media (max-width: 800px) {
+  .site-header {
+    position: relative;
+    z-index: 1000;
+    isolation: isolate;
+  }
+
+  body.menu-open::before {
+    content: "";
+    position: fixed;
+    inset: 76px 0 0;
+    z-index: 999;
+    background: rgba(0, 0, 0, .64);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+
+  .main-nav {
+    z-index: 1001;
+    top: 100%;
+    left: 12px;
+    right: 12px;
+    padding: 18px 18px 20px;
+    gap: 8px;
+    background: #070d19;
+    background: rgba(5, 9, 20, .99);
+    border: 1px solid rgba(141, 242, 56, .28);
+    border-top: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .72);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+  }
+
+  .main-nav.open {
+    display: flex;
+  }
+
+  .main-nav a {
+    display: block;
+    padding: 12px 14px;
+    color: #d7dfeb;
+    border-bottom: 1px solid rgba(255, 255, 255, .07);
+    background: rgba(255, 255, 255, .025);
+    border-radius: 5px;
+  }
+
+  .main-nav a.active {
+    color: #b6ff4a;
+    background: rgba(182, 255, 74, .08);
+    border-left: 2px solid #b6ff4a;
+  }
+
+  .main-nav .nav-contact {
+    margin-top: 5px;
+    color: #b6ff4a;
+    border: 1px solid rgba(141, 242, 56, .45);
+    background: rgba(141, 242, 56, .06);
+  }
+
+  .menu-toggle {
+    position: relative;
+    z-index: 1002;
+  }
+}
