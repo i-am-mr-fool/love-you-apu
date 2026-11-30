@@ -1,4 +1,4 @@
-/* NS animated skill bar */
+/* NS continuous left-to-right moving bar */
 .skill {
   width: 100%;
   margin-bottom: 24px;
@@ -13,6 +13,7 @@
 }
 
 .skill-track {
+  position: relative;
   width: 100%;
   height: 7px;
   background: rgba(255, 255, 255, 0.12);
@@ -21,26 +22,36 @@
 }
 
 .skill-fill {
-  width: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34%;
   height: 100%;
-  background: #b6ff4a;
-  border-radius: 50px;
-  animation: nsFillBar 1.8s cubic-bezier(.22, 1, .36, 1) forwards;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    rgba(182, 255, 74, 0.55),
+    #b6ff4a,
+    rgba(220, 255, 170, 0.95)
+  );
+  box-shadow: 0 0 10px rgba(182, 255, 74, 0.28);
+  animation: nsBarTravel 2.6s ease-in-out infinite;
+  will-change: transform;
 }
 
-@keyframes nsFillBar {
-  from {
-    width: 0;
+@keyframes nsBarTravel {
+  0% {
+    transform: translateX(-110%);
   }
-  to {
-    width: var(--progress);
+  100% {
+    transform: translateX(300%);
   }
 }
 
-/* Respect visitors who prefer reduced motion. */
+/* Keep the bar still for visitors who request reduced motion. */
 @media (prefers-reduced-motion: reduce) {
   .skill-fill {
     animation: none;
-    width: var(--progress);
+    transform: translateX(95%);
   }
 }
